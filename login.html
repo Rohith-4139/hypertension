@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hypertension Detection</title>
+
+    <!-- Bootstrap & Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="gradient-bg"></div>
+<div class="particles" id="particles"></div>
+<div class="medical-cross"><i class='bx bx-plus-medical'></i></div>
+
+<div class="container">
+    <div class="login-container">
+        <div class="logo-section">
+            <div class="heartbeat">❤️</div>
+            <h1 class="logo-title">
+                WEB BASED HYPERTENSION DETECTION USING PPG SIGNALS
+            </h1>
+        </div>
+
+        <h2 class="welcome-text">Welcome</h2>
+        <p class="subtitle">Sign into your Account</p>
+
+        <div id="errorMessage"
+             style="display: none; color: #dc3545; margin-bottom: 15px; padding: 10px; background: #f8d7da; border-radius: 8px;">
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="email"
+                   placeholder="Enter your email" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="password-wrapper">
+                <input type="password" class="form-control" id="password"
+                       placeholder="Enter your password" autocomplete="current-password">
+                <i class='bx bx-hide password-toggle' id="togglePassword"
+                   onclick="togglePasswordVisibility()"></i>
+            </div>
+            <div class="forgot-password">
+                <a href="#" onclick="handleForgotPassword(event)">Forgot password?</a>
+            </div>
+        </div>
+
+        <button type="button" class="btn-signin" id="loginBtn" onclick="handleLogin()">
+            Sign in
+        </button>
+
+        <div class="divider">
+            <span>Other methods:</span>
+        </div>
+
+        <!-- Google (dummy) -->
+        <div class="google-btn" onclick="handleGoogleLogin()">
+            <svg width="30" height="30" viewBox="0 0 48 48">
+                <path fill="#EA4335"
+                      d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4"
+                      d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05"
+                      d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853"
+                      d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+        </div>
+
+        <!-- GUEST SECTION -->
+        <div class="guest-section">
+            <p class="guest-text">Try our technology without logging in!</p>
+            <button class="btn-guest" onclick="openGuestConfirm()">Guest mode</button>
+        </div>
+
+        <!-- SIGNUP LINK -->
+        <div class="signup-link">
+            Don't have an account?
+            <a href="#" onclick="openSignupModal(event)">Create Account</a>
+        </div>
+    </div>
+</div>
+
+<!-- SUCCESS MODAL (login) -->
+<div class="success-modal" id="successModal">
+    <div class="success-content">
+        <div class="success-icon">✓</div>
+        <h3 class="success-title">Login Successful!</h3>
+        <p class="success-message">Redirecting to language selection...</p>
+    </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="success-modal" id="signupModal">
+    <div class="success-content">
+        <h3 class="success-title">Create Account</h3>
+
+        <div id="signupError"
+             style="display:none;color:#dc3545;margin-bottom:10px;background:#f8d7da;padding:8px;border-radius:6px;">
+        </div>
+
+        <div class="form-group" style="text-align:left;">
+            <label class="form-label">Email</label>
+            <input type="email" id="signupEmail" class="form-control"
+                   placeholder="Enter your email">
+        </div>
+
+        <div class="form-group" style="text-align:left;">
+            <label class="form-label">Password</label>
+            <input type="password" id="signupPassword" class="form-control"
+                   placeholder="Enter a password">
+        </div>
+
+        <div class="form-group" style="text-align:left;">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" id="signupPassword2" class="form-control"
+                   placeholder="Re‑enter password">
+        </div>
+
+        <button class="btn-signin" id="signupBtn" onclick="handleSignup()">Create Account</button>
+        <button class="btn-guest" style="margin-top:10px;background:#6c757d;"
+                onclick="closeSignupModal()">Cancel</button>
+    </div>
+</div>
+
+<!-- GUEST CONFIRM MODAL -->
+<div class="success-modal" id="guestModal">
+    <div class="success-content">
+        <h3 class="success-title">Continue as Guest?</h3>
+        <p class="success-message">
+            You can use WEB BASED HYPERTENSION DETECTION USING PPG SIGNALS
+            without creating an account. Some features may be limited.
+        </p>
+        <button class="btn-guest" onclick="confirmGuest()">Continue as Guest</button>
+        <button class="btn-signin" style="margin-top:10px;background:#6c757d;"
+                onclick="closeGuestModal()">Cancel</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
